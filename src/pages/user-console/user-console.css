@@ -1,0 +1,577 @@
+/* User Console Styles */
+
+/* ==================== Grid Mask Background ==================== */
+.grid-mask {
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.02) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ==================== Premium Glass ==================== */
+.premium-glass {
+  background: rgba(10, 10, 15, 0.5);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all var(--transition-base);
+}
+
+.premium-glass:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(10, 10, 15, 0.6);
+}
+
+/* ==================== Neon Glow ==================== */
+.neon-glow-gold {
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.08);
+}
+
+/* ==================== Sidebar ==================== */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  color: var(--color-neutral-400);
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sidebar-item:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-item.active {
+  color: var(--color-gold-accent);
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 3px solid var(--color-gold-accent);
+  padding-left: calc(1rem - 3px);
+}
+
+/* ==================== Stat Card ==================== */
+.stat-card {
+  padding: 1.5rem;
+  background: var(--color-card-obsidian);
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-2xl);
+  transition: all var(--transition-base);
+}
+
+.stat-card:hover {
+  border-color: rgba(245, 158, 11, 0.2);
+  transform: translateY(-2px);
+}
+
+.stat-label {
+  font-size: 0.625rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* ==================== Tab Pane ==================== */
+.tab-pane {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== Modal ==================== */
+#key-modal {
+  animation: fadeIn 0.2s ease;
+}
+
+#key-modal > div {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==================== Table Styles ==================== */
+table {
+  border-collapse: collapse;
+}
+
+tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ==================== Focus Ring ==================== */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-gold-accent);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* ==================== Range Slider ==================== */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-neutral-900);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-gold-accent);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-gold-accent);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+/* ==================== Checkbox ==================== */
+input[type="checkbox"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-950);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--color-gold-accent);
+  border-color: var(--color-gold-accent);
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-slate-black);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* ==================== Chat Messages ==================== */
+#chat-messages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.3) transparent;
+}
+
+#chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+#chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.3);
+  border-radius: 99px;
+}
+
+/* ==================== Button Hover ==================== */
+button {
+  transition: all var(--transition-fast);
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ==================== Model Cards ==================== */
+.premium-glass:hover {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+  aside {
+    position: absolute;
+    left: -100%;
+    z-index: 50;
+    height: 100vh;
+    transition: left var(--transition-base);
+  }
+
+  aside.open {
+    left: 0;
+  }
+
+  .grid-mask {
+    background-size: 20px 20px;
+  }
+}
+
+/* ==================== Animations ==================== */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-slate-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-900);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-accent);
+}
+
+/* ==================== Smooth Transitions ==================== */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== Sovereign Status Bar ==================== */
+.sovereign-status-bar {
+  --bg-obsidian: #09090b;
+  --bg-card: #141416;
+  --border-primary: #222226;
+  --border-amber: rgba(245, 158, 11, 0.2);
+  --amber-accent: #f59e0b;
+  --emerald-accent: #10b981;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.sovereign-status-bar .font-mono {
+  font-family: 'Fira Code', monospace;
+}
+
+/* 节点心跳样式 */
+.sovereign-status-bar .node-heartbeat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-primary);
+  user-select: none;
+}
+
+.sovereign-status-bar .pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--emerald-accent);
+  border-radius: 50%;
+  position: relative;
+}
+
+.sovereign-status-bar .pulse-dot::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--emerald-accent);
+  border-radius: 50%;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* 头像按钮样式 */
+.sovereign-status-bar .avatar-trigger {
+  width: 36px;
+  height: 36px;
+  background-color: #1a1a1e;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.sovereign-status-bar .avatar-trigger:hover,
+.sovereign-status-bar .avatar-trigger.active {
+  border-color: var(--amber-accent);
+  color: var(--amber-accent);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);
+}
+
+.sovereign-status-bar .icon-avatar {
+  width: 18px;
+  height: 18px;
+}
+
+/* 下拉菜单面板 */
+.sovereign-status-bar .status-dropdown-menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 320px;
+  background-color: #0e0e10;
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  padding: 16px;
+  display: none;
+  z-index: 99;
+  animation: dropdown-fade-in 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sovereign-status-bar .status-dropdown-menu.show {
+  display: block;
+}
+
+@keyframes dropdown-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 菜单内用户信息头部 */
+.sovereign-status-bar .menu-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.sovereign-status-bar .menu-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #18181b, #27272a);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber-accent);
+}
+
+.sovereign-status-bar .icon-shield { width: 20px; height: 20px; }
+
+.sovereign-status-bar .profile-title-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sovereign-status-bar .did-crypto-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.sovereign-status-bar .did-crypto-box:hover {
+  color: var(--amber-accent);
+}
+
+.sovereign-status-bar .icon-copy { width: 10px; height: 10px; }
+
+/* 资产余额座舱 */
+.sovereign-status-bar .balance-vault-section {
+  background: linear-gradient(to bottom, var(--bg-card), rgba(20, 20, 22, 0.3));
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 14px 0;
+}
+
+.sovereign-status-bar .balance-vault-lbl {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sovereign-status-bar .balance-vault-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 2px 0;
+}
+
+.sovereign-status-bar .balance-vault-sub {
+  font-size: 9px;
+  color: var(--emerald-accent);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sovereign-status-bar .icon-vault-shield { width: 10px; height: 10px; }
+
+/* 菜单内互动条目 */
+.sovereign-status-bar .menu-interactive-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.sovereign-status-bar .item-left-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.sovereign-status-bar .item-title-txt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sovereign-status-bar .item-desc-txt {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* 极客硬件开关 */
+.sovereign-status-bar .geek-switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 18px;
+}
+
+.sovereign-status-bar .geek-switch input { opacity: 0; width: 0; height: 0; }
+
+.sovereign-status-bar .geek-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #27272a;
+  transition: .2s;
+  border-radius: 10px;
+}
+
+.sovereign-status-bar .geek-slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #a1a1aa;
+  transition: .2s;
+  border-radius: 50%;
+}
+
+.sovereign-status-bar input:checked + .geek-slider { background-color: var(--amber-accent); }
+.sovereign-status-bar input:checked + .geek-slider:before {
+  transform: translateX(16px);
+  background-color: #000;
+}
+
+/* 菜单底部退出键 */
+.sovereign-status-bar .menu-action-footer {
+  margin-top: 14px;
+}
+
+.sovereign-status-bar .btn-logout-sovereign {
+  background-color: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.sovereign-status-bar .btn-logout-sovereign:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}

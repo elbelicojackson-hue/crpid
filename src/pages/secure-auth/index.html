@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexAPI Pro | Secure Portal Gateway</title>
+  <link rel="stylesheet" href="../../styles/global.css">
+  <link rel="stylesheet" href="./secure-auth.css">
+  <script type="module" src="../../main.js"></script>
+  <script type="module" src="./SecureAuth.js"></script>
+</head>
+<body class="overflow-hidden h-screen w-screen flex flex-col justify-between">
+
+  <!-- Background Canvas & Overlay -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <canvas id="plasma-flow-bg" class="absolute inset-0 w-full h-full object-cover opacity-60 pointer-events-none"></canvas>
+    <div class="absolute inset-0 grid-mask z-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-slateBlack via-transparent to-slateBlack/80 z-10 pointer-events-none"></div>
+  </div>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" class="fixed top-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="relative z-20 w-full px-8 py-6 flex items-center justify-between">
+    <a href="/pages/homepage/index.html" class="flex items-center gap-2.5 group">
+      <div class="relative w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center shadow-lg shadow-amber-500/15 group-hover:scale-105 transition-transform">
+        <i data-lucide="terminal" class="w-4.5 h-4.5 text-slateBlack stroke-[2.5]"></i>
+      </div>
+      <div>
+        <span class="font-extrabold tracking-wider text-white text-md font-sans">NEX<span class="text-amber-400">API</span></span>
+        <span data-i18n="secure_auth.brand_sub" class="text-[8px] block text-neutral-500 tracking-[0.15em] uppercase -mt-1 font-mono">Sovereign Portal</span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <a href="/pages/homepage/index.html" class="flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors py-1.5 px-3 rounded-lg hover:bg-white/5 font-medium">
+        <i data-lucide="home" class="w-3.5 h-3.5"></i>
+        <span data-i18n="secure_auth.btn_home">Home</span>
+      </a>
+
+      <button id="lang-switcher-btn" class="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-950/40 hover:bg-neutral-900/50 border border-white/5 rounded-lg text-neutral-400 hover:text-white transition-all text-xs font-mono">
+        <i data-lucide="languages" class="w-3 h-3 text-amber-400"></i>
+        <span id="lang-btn-text">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Auth Card -->
+  <main class="relative z-20 flex-grow flex items-center justify-center px-4 py-8">
+    <div id="glowing-beam" class="glowing-beam"></div>
+
+    <div class="w-full max-w-md premium-glass rounded-2xl p-8 relative overflow-hidden transition-all duration-500 hover:border-white/10">
+      <!-- Top Highlight Bar -->
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500/60 to-transparent"></div>
+
+      <!-- Title Section -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/5 border border-amber-500/10 rounded-full text-[9px] font-mono text-amber-400 tracking-wider uppercase mb-3">
+          <i data-lucide="shield-check" class="w-3 h-3 text-amber-400 animate-pulse"></i>
+          <span data-i18n="secure_auth.badge_secure">ENCRYPTED NODE ACCESS</span>
+        </div>
+        <h2 id="auth-title" data-i18n="secure_auth.title_login" class="text-xl font-extrabold text-white tracking-tight">Sovereign Gateway Handshake</h2>
+        <p id="auth-desc" data-i18n="secure_auth.desc_login" class="text-neutral-500 text-xs mt-1">Provide credentials to initialize zero-trust connection</p>
+      </div>
+
+      <!-- Tab Selector -->
+      <div class="grid grid-cols-2 gap-1 p-1 bg-neutral-950/60 border border-white/5 rounded-xl mb-6 relative">
+        <div id="tab-slider" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-neutral-900 border border-neutral-800 rounded-lg transition-transform duration-300 transform translate-x-0"></div>
+
+        <button id="tab-login-btn" class="relative z-10 py-2.5 text-xs font-bold text-amber-400 transition-colors duration-300 font-mono">
+          <span data-i18n="secure_auth.tab_login">Sign In</span>
+        </button>
+        <button id="tab-register-btn" class="relative z-10 py-2.5 text-xs font-bold text-neutral-500 hover:text-white transition-colors duration-300 font-mono">
+          <span data-i18n="secure_auth.tab_register">Sign Up</span>
+        </button>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="auth-form" class="space-y-4">
+
+        <!-- Email Input -->
+        <div class="space-y-1.5">
+          <label data-i18n="secure_auth.label_email" class="text-[10px] font-mono font-semibold uppercase tracking-wider text-neutral-500">Developer Identity</label>
+          <div class="relative flex items-center">
+            <i data-lucide="mail" class="absolute left-3 text-neutral-600 w-4 h-4"></i>
+            <input type="email" id="auth-email" required placeholder="name@domain.com" data-i18n-placeholder="secure_auth.placeholder_email" class="w-full bg-neutral-950/40 border border-white/5 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-neutral-600 font-mono focus-gold-ring transition-all">
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label data-i18n="secure_auth.label_password" class="text-[10px] font-mono font-semibold uppercase tracking-wider text-neutral-500">Security Keypass</label>
+            <button type="button" id="btn-forgot" data-i18n="secure_auth.btn_forgot" class="text-[10px] text-amber-500/80 hover:text-amber-400 transition-colors font-mono">Recover Key</button>
+          </div>
+          <div class="relative flex items-center">
+            <i data-lucide="lock" class="absolute left-3 text-neutral-600 w-4 h-4"></i>
+            <input type="password" id="auth-password" required placeholder="••••••••" class="w-full bg-neutral-950/40 border border-white/5 rounded-xl pl-10 pr-10 py-3 text-xs text-white placeholder-neutral-700 font-mono focus-gold-ring transition-all">
+            <button type="button" id="toggle-password" class="absolute right-3 text-neutral-600 hover:text-white transition-colors">
+              <i id="password-eye" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Register Fields (Hidden by default) -->
+        <div id="register-fields" class="space-y-4 hidden opacity-0 transition-all duration-300 max-h-0 overflow-hidden">
+          <!-- Confirm Password -->
+          <div class="space-y-1.5">
+            <label data-i18n="secure_auth.label_confirm_pwd" class="text-[10px] font-mono font-semibold uppercase tracking-wider text-neutral-500">Verify Keypass</label>
+            <div class="relative flex items-center">
+              <i data-lucide="shield" class="absolute left-3 text-neutral-600 w-4 h-4"></i>
+              <input type="password" id="auth-confirm-password" placeholder="••••••••" class="w-full bg-neutral-950/40 border border-white/5 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-neutral-700 font-mono focus-gold-ring transition-all">
+            </div>
+          </div>
+
+          <!-- Invite Code -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label data-i18n="secure_auth.label_invite" class="text-[10px] font-mono font-semibold uppercase tracking-wider text-neutral-500 font-bold">VIP Invitation Seed</label>
+              <span data-i18n="secure_auth.hint_invite" class="text-[9px] text-amber-500/40 font-mono">Exclusive Pool</span>
+            </div>
+            <div class="relative flex items-center">
+              <i data-lucide="fingerprint" class="absolute left-3 text-neutral-600 w-4 h-4"></i>
+              <input type="text" id="auth-invite" placeholder="NEX-INV-XXXX" class="w-full bg-neutral-950/40 border border-white/5 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-neutral-700 font-mono focus-gold-ring transition-all uppercase">
+            </div>
+          </div>
+        </div>
+
+        <!-- Remember & Status -->
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="auth-remember" class="sr-only peer">
+            <div class="w-4 h-4 bg-neutral-950 border border-white/10 rounded flex items-center justify-center peer-checked:border-amber-500 peer-checked:bg-amber-500/10 transition-all">
+              <i data-lucide="check" class="w-3 h-3 text-amber-400 scale-0 peer-checked:scale-100 transition-transform"></i>
+            </div>
+            <span data-i18n="secure_auth.label_remember" class="text-[10px] text-neutral-500 font-mono">Persist Session State</span>
+          </label>
+          <span class="text-[9px] text-emeraldAccent font-mono flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse"></span>
+            <span data-i18n="secure_auth.status_online">NODE ONLINE</span>
+          </span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submit-btn" class="w-full mt-2 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-slateBlack font-bold text-xs rounded-xl shadow-lg shadow-amber-500/5 transition-all duration-300 flex items-center justify-center gap-2 relative overflow-hidden group">
+          <span id="btn-text-holder" data-i18n="secure_auth.btn_login">Initiate Secure Session</span>
+          <i id="btn-icon-holder" data-lucide="chevron-right" class="w-4 h-4 fill-slateBlack transition-transform group-hover:translate-x-1"></i>
+
+          <!-- Loading Spinner -->
+          <div id="btn-loader" class="hidden absolute inset-0 bg-gradient-to-r from-amber-500 to-amber-600 flex items-center justify-center gap-2">
+            <svg class="animate-spin h-4 w-4 text-slateBlack" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span data-i18n="secure_auth.loader_active" class="font-bold">Syncing Security Ledgers...</span>
+          </div>
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-20 w-full py-6 text-center text-[9px] text-neutral-600 font-mono tracking-wider border-t border-white/5 bg-slateBlack/60 backdrop-blur-md">
+    <p>NexAPI Pro Auth Gateway Node v3.5-Sovereign | SSL Peer Guard Active | SLA 99.99%</p>
+  </footer>
+
+</body>
+</html>

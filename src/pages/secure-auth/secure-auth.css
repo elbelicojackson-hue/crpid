@@ -1,0 +1,36 @@
+/* Secure Auth Page Styles */
+/* Only page-specific rules not already in global.css */
+
+/* Gold gradient outline for inputs focus */
+.focus-gold-ring:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);
+}
+
+/* Subtle glowing orbit effect on elements */
+.glowing-beam {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Plasma Background rendering hint */
+#plasma-flow-bg {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .premium-glass {
+    padding: 1.5rem;
+  }
+
+  header {
+    padding: 1rem;
+  }
+}

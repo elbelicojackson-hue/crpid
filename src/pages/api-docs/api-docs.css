@@ -1,0 +1,418 @@
+/* API Docs Page Styles */
+
+/* ==================== Sidebar ==================== */
+.api-docs-sidebar {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  height: calc(100vh - 4rem);
+  width: 16rem;
+  background: var(--color-slate-black);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.5rem;
+  overflow-y: auto;
+  z-index: 30;
+  transition: transform var(--transition-base);
+}
+
+@media (max-width: 768px) {
+  .api-docs-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .api-docs-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 769px) {
+  .api-docs-sidebar {
+    position: sticky;
+    transform: translateX(0);
+  }
+}
+
+.sidebar-section-title {
+  font-size: 0.625rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-neutral-500);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-lg);
+  color: var(--color-neutral-400);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  border-left: 2px solid transparent;
+  padding-left: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.nav-item:hover {
+  color: white;
+  background: var(--color-neutral-950);
+}
+
+.nav-item.active {
+  color: var(--color-gold-accent);
+  border-left-color: var(--color-gold-accent);
+  background: rgba(245, 158, 11, 0.03);
+}
+
+.method-badge {
+  font-size: 0.5625rem;
+  font-family: var(--font-mono);
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.method-post {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-gold-accent);
+}
+
+.method-get {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-emerald-accent);
+}
+
+/* ==================== Main Content ==================== */
+.api-docs-content {
+  flex-grow: 1;
+  min-width: 0;
+  padding: 2rem 0;
+  padding-left: 0;
+  padding-right: 2rem;
+  max-width: 48rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+@media (min-width: 769px) {
+  .api-docs-content {
+    padding-left: 2rem;
+  }
+}
+
+.doc-section,
+.doc-section-last {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 3rem;
+  scroll-margin-top: 5rem;
+}
+
+.doc-section-last {
+  border-bottom: none;
+}
+
+.meta-badge {
+  font-size: 0.625rem;
+  font-family: var(--font-mono);
+  color: var(--color-gold-accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.section-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading-lg {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+  margin-top: 0.5rem;
+}
+
+.section-desc {
+  color: var(--color-neutral-400);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.info-box {
+  padding: 1rem;
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.1);
+  border-radius: var(--radius-2xl);
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-neutral-400);
+  line-height: 1.7;
+  margin-top: 1.5rem;
+}
+
+/* ==================== Code Examples ==================== */
+.code-example {
+  background: var(--color-neutral-950);
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-xl);
+  padding: 1rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.code-header {
+  color: var(--color-neutral-500);
+  text-transform: uppercase;
+  font-size: 0.5625rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.code-content {
+  color: var(--color-neutral-300);
+}
+
+/* ==================== Endpoint Header ==================== */
+.endpoint-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.method-badge-lg {
+  font-size: 0.5625rem;
+  font-family: var(--font-mono);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+
+.method-post-lg {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-gold-accent);
+}
+
+.method-get-lg {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-emerald-accent);
+}
+
+.endpoint-path {
+  color: var(--color-neutral-400);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* ==================== Stats Box ==================== */
+.stat-box {
+  padding: 1rem;
+  background: var(--color-card-obsidian);
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-xl);
+}
+
+.stat-label {
+  font-size: 0.5625rem;
+  font-family: var(--font-mono);
+  color: var(--color-neutral-500);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* ==================== Parameters Table ==================== */
+.params-section {
+  margin-top: 1.5rem;
+}
+
+.params-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+  margin-bottom: 0.75rem;
+}
+
+.params-table-container {
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.params-table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.params-table thead tr {
+  background: var(--color-neutral-950);
+  border-bottom: 1px solid var(--color-neutral-900);
+}
+
+.params-table th {
+  padding: 1rem;
+  color: var(--color-neutral-400);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.params-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.params-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.params-table td {
+  padding: 1rem;
+  color: var(--color-neutral-400);
+}
+
+.param-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: white;
+}
+
+.param-type {
+  font-family: var(--font-mono);
+  color: var(--color-gold-accent);
+}
+
+.param-type-opt {
+  font-family: var(--font-mono);
+  color: var(--color-neutral-500);
+}
+
+.param-required {
+  font-family: var(--font-mono);
+  color: var(--color-gold-accent);
+  font-weight: 700;
+}
+
+.param-optional {
+  color: var(--color-neutral-500);
+}
+
+/* ==================== Pricing Table ==================== */
+.pricing-table-container {
+  border: 1px solid var(--color-neutral-900);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  font-size: 0.875rem;
+  margin-top: 1.5rem;
+}
+
+.pricing-table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.pricing-table thead tr {
+  background: var(--color-neutral-950);
+  border-bottom: 1px solid var(--color-neutral-900);
+}
+
+.pricing-table th {
+  padding: 1rem;
+  color: var(--color-neutral-400);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.pricing-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pricing-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.pricing-table td {
+  padding: 1rem;
+  font-family: var(--font-mono);
+  color: var(--color-neutral-300);
+}
+
+.model-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: white;
+  font-size: 0.875rem;
+}
+
+.surcharge {
+  color: var(--color-gold-accent);
+  font-weight: 700;
+}
+
+/* ==================== Right Sidebar (Code Examples) ==================== */
+.api-docs-code-sidebar {
+  display: none;
+  width: 20rem;
+  padding: 2rem 0 2rem 2rem;
+}
+
+@media (min-width: 1280px) {
+  .api-docs-code-sidebar {
+    display: block;
+  }
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+  .api-docs-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .params-table-container,
+  .pricing-table-container {
+    overflow-x: auto;
+  }
+}

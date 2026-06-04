@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexAPI Pro | Sovereign AI Gateway</title>
+  <link rel="stylesheet" href="../../styles/global.css">
+  <script type="module" src="../../main.js"></script>
+  <script type="module" src="./HomePage.js"></script>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Header -->
+  <header class="border-b border-neutral-900/60 bg-slateBlack/70 backdrop-blur-md fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center shadow-lg shadow-amber-500/10">
+          <i data-lucide="shield-alert" class="w-5.5 h-5.5 text-slateBlack stroke-[2.5]"></i>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-wider text-white text-xl font-sans">NEX<span class="text-amber-400">API</span></span>
+          <span data-i18n="common.brand_sub" class="text-[9px] block text-neutral-500 tracking-[0.2em] uppercase -mt-1 font-mono">Gateway Pro</span>
+        </div>
+      </div>
+
+      <!-- Central Nav Links -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#why-us" data-i18n="homepage.nav.why" class="text-xs font-semibold text-neutral-400 hover:text-white transition-colors tracking-wide">Why NexAPI</a>
+        <a href="#transparency" data-i18n="homepage.nav.transparency" class="text-xs font-semibold text-neutral-400 hover:text-white transition-colors tracking-wide">Ledger Audit</a>
+        <a href="#calculator-sec" data-i18n="homepage.nav.calc" class="text-xs font-semibold text-neutral-400 hover:text-white transition-colors tracking-wide">Pricing Matrix</a>
+        <a href="#quickstart-sec" data-i18n="homepage.nav.dev" class="text-xs font-semibold text-neutral-400 hover:text-white transition-colors tracking-wide">API Docs</a>
+      </nav>
+
+      <!-- Language and Gateway Launch Access -->
+      <div class="flex items-center gap-4">
+        <button id="lang-switcher-btn" class="flex items-center gap-1.5 px-3.5 py-1.5 bg-neutral-950 hover:bg-neutral-900 border border-neutral-900 rounded-xl text-neutral-400 hover:text-white transition-all text-xs font-mono font-bold">
+          <i data-lucide="languages" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="lang-btn-text">EN</span>
+        </button>
+        <a href="/pages/secure-auth/index.html" data-i18n="common.console" class="px-4 py-2 bg-gradient-to-r from-amber-500/10 to-amber-600/5 hover:from-amber-500 hover:to-amber-600 border border-amber-500/30 hover:border-transparent text-amber-400 hover:text-slateBlack font-bold text-xs rounded-xl shadow-lg shadow-amber-500/5 transition-all duration-300">Console Gateway</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-20">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden border-b border-neutral-900/40">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slateBlack/50 to-slateBlack z-10 pointer-events-none"></div>
+      <div class="absolute w-[600px] h-[600px] rounded-full bg-amber-500/5 blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none pulse-glow"></div>
+
+      <div class="max-w-5xl mx-auto px-6 text-center z-20 relative">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/5 border border-amber-500/20 rounded-full mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-ping"></span>
+          <span data-i18n="homepage.hero.badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-semibold">100% COLLATERAL BACKED ESCROW</span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.15]">
+          <span data-i18n="homepage.hero.title_1" class="text-gradient block">Sovereign Gateway for</span>
+          <span data-i18n="homepage.hero.title_2" class="text-gradient-gold font-sans block mt-1">Premium AI Inference</span>
+        </h1>
+
+        <p data-i18n="homepage.hero.desc" class="text-neutral-400 text-sm md:text-base max-w-2xl mx-auto mb-10 leading-relaxed font-sans">
+          Uncompromising 250%+ collateral transparency. Raw-cost pricing disclosures with zero markup.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/pages/secure-auth/index.html" class="btn btn-primary">
+            <i data-lucide="terminal" class="w-4 h-4"></i>
+            <span data-i18n="homepage.hero.cta_dashboard">Launch Developer Hub</span>
+          </a>
+          <a href="#transparency" class="btn btn-secondary">
+            <span data-i18n="homepage.hero.cta_audit">Inspect Live Reserve Ledger</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-neutral-900/40 grid grid-cols-2 md:grid-cols-4 gap-6 text-left max-w-4xl mx-auto font-mono">
+          <div>
+            <span data-i18n="homepage.hero.stat_node" class="text-[10px] text-neutral-500 uppercase block mb-1">Global Node</span>
+            <span class="text-white font-bold text-sm block">99.99% SLA</span>
+          </div>
+          <div>
+            <span data-i18n="homepage.hero.stat_latency" class="text-[10px] text-neutral-500 uppercase block mb-1">Latency</span>
+            <span class="text-amber-400 font-bold text-sm block">&lt; 15 ms</span>
+          </div>
+          <div>
+            <span data-i18n="homepage.hero.stat_escr" class="text-[10px] text-neutral-500 uppercase block mb-1">Reserves</span>
+            <span class="text-white font-bold text-sm block">$124,500</span>
+          </div>
+          <div>
+            <span data-i18n="homepage.hero.stat_audit" class="text-[10px] text-neutral-500 uppercase block mb-1">Audit</span>
+            <span class="text-emeraldAccent font-bold text-sm block flex items-center gap-1">
+              <i data-lucide="check" class="w-4 h-4"></i> SECURE
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-24 max-w-7xl mx-auto px-6 relative z-20">
+      <div class="text-center mb-16">
+        <span data-i18n="homepage.why.badge" class="text-xs font-mono uppercase tracking-widest text-amber-500">TRUST MECHANISM</span>
+        <h2 data-i18n="homepage.why.title" class="text-3xl font-bold text-white mt-2">Engineered Against System Risk</h2>
+        <p data-i18n="homepage.why.sub" class="text-sm text-neutral-500 mt-2 max-w-xl mx-auto">We eliminate the fear of balance freezes and hidden fees.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card group">
+          <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform duration-300 pointer-events-none">
+            <i data-lucide="shield-check" class="w-32 h-32 text-amber-500"></i>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 mb-6 relative z-10">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="homepage.why.card_1_title" class="text-lg font-bold text-white mb-3 relative z-10">250%+ Collateral Coverage</h3>
+          <p data-i18n="homepage.why.card_1_desc" class="text-xs text-neutral-400 leading-relaxed relative z-10">
+            Every dollar backed with independent trust escrow pools.
+          </p>
+        </div>
+
+        <div class="card group">
+          <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform duration-300 pointer-events-none">
+            <i data-lucide="scale" class="w-32 h-32 text-amber-500"></i>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 mb-6 relative z-10">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="homepage.why.card_2_title" class="text-lg font-bold text-white mb-3 relative z-10">Symmetric Cost Disclosures</h3>
+          <p data-i18n="homepage.why.card_2_desc" class="text-xs text-neutral-400 leading-relaxed relative z-10">
+            Raw pricing + flat 2.5% fee. No conversion ratios.
+          </p>
+        </div>
+
+        <div class="card group">
+          <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform duration-300 pointer-events-none">
+            <i data-lucide="git-branch" class="w-32 h-32 text-amber-500"></i>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 mb-6 relative z-10">
+            <i data-lucide="git-branch" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="homepage.why.card_3_title" class="text-lg font-bold text-white mb-3 relative z-10">Redundant Multi-Route Core</h3>
+          <p data-i18n="homepage.why.card_3_desc" class="text-xs text-neutral-400 leading-relaxed relative z-10">
+            Auto-reroutes across Tokyo, Frankfurt, Singapore for 99.99% uptime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator-sec" class="py-24 border-t border-neutral-900/40 relative z-20 bg-neutral-950/20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <div class="lg:col-span-5 space-y-6">
+            <span data-i18n="homepage.calculator.badge" class="badge badge-emerald">LIVE AUDIT COMPARISON</span>
+            <h2 data-i18n="homepage.calculator.title" class="text-3xl font-extrabold text-white">Compare the Real Markup Difference</h2>
+            <p data-i18n="homepage.calculator.sub" class="text-xs text-neutral-400 leading-relaxed">
+              Traditional proxies hide markup. NexAPI shows transparent pricing.
+            </p>
+
+            <div class="card space-y-2 text-xs">
+              <div class="flex justify-between items-center text-neutral-400">
+                <span data-i18n="homepage.calculator.item_cost">Upstream Base Pricing</span>
+                <span class="font-mono text-white" id="pricing-base-cost">$0.00</span>
+              </div>
+              <div class="flex justify-between items-center text-neutral-400">
+                <span data-i18n="homepage.calculator.item_flat">NexAPI Fee (+2.5%)</span>
+                <span class="font-mono text-amber-400 font-bold" id="pricing-nex-margin">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 card-glass neon-glow-gold">
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label data-i18n="homepage.calculator.slider_label" class="text-xs font-bold text-white uppercase tracking-wider font-mono">Monthly Token Usage</label>
+                  <span class="text-amber-400 font-mono text-sm font-bold" id="token-val-display">50M</span>
+                </div>
+                <input type="range" id="token-slider" min="5" max="500" value="50" step="5"
+                  class="w-full h-1 bg-neutral-900 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                <div class="flex justify-between text-[10px] text-neutral-500 mt-2 font-mono">
+                  <span>5M</span>
+                  <span>250M</span>
+                  <span>500M</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-neutral-900/40">
+                <div class="p-5 bg-neutral-950/80 border border-rose-500/20 rounded-2xl">
+                  <span data-i18n="homepage.calculator.box_legacy" class="text-[9px] uppercase tracking-wider text-rose-400 font-mono">Standard Proxy</span>
+                  <div class="text-2xl font-bold text-rose-500 font-mono mt-1" id="legacy-cost-box">$250.00</div>
+                  <span data-i18n="homepage.calculator.box_legacy_sub" class="text-[9px] text-neutral-500 block mt-1">2x multiplier</span>
+                </div>
+
+                <div class="p-5 bg-neutral-950/80 border border-emerald-500/20 rounded-2xl relative">
+                  <span data-i18n="homepage.calculator.box_nex" class="text-[9px] uppercase tracking-wider text-emeraldAccent font-mono">NexAPI Cost</span>
+                  <div class="text-2xl font-extrabold text-white font-mono mt-1" id="nex-cost-box">$128.12</div>
+                  <span data-i18n="homepage.calculator.box_nex_sub" class="text-[9px] text-neutral-400 block mt-1">Raw + 2.5%</span>
+                </div>
+              </div>
+
+              <div class="p-4 bg-emerald-500/5 border border-emerald-500/10 rounded-xl flex items-center justify-between text-xs">
+                <span class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emeraldAccent animate-ping"></span>
+                  <span data-i18n="homepage.calculator.save_lbl" class="text-neutral-400">Monthly Savings:</span>
+                </span>
+                <span class="font-mono text-emeraldAccent font-bold text-sm" id="savings-val-box">$121.88</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparency Section -->
+    <section id="transparency" class="py-24 max-w-7xl mx-auto px-6 relative z-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-6 space-y-6">
+          <span data-i18n="homepage.audit.badge" class="text-xs font-mono text-amber-400 uppercase tracking-widest block">AUDITED CAPITAL PROOF</span>
+          <h2 data-i18n="homepage.audit.title" class="text-3xl font-extrabold text-white">Pure Cryptographic Proof</h2>
+          <p data-i18n="homepage.audit.desc" class="text-xs text-neutral-400 leading-relaxed">
+            Verified bank deposits paired 1:1 with digital collateral.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="card font-mono">
+              <span data-i18n="homepage.audit.sub_st" class="text-[10px] text-neutral-500 uppercase block">Fiat Balance</span>
+              <span class="text-white text-base font-bold mt-1 block">$74,500.00</span>
+            </div>
+            <div class="card font-mono">
+              <span data-i18n="homepage.audit.sub_crypt" class="text-[10px] text-neutral-500 uppercase block">USDT Wallet</span>
+              <span class="text-white text-base font-bold mt-1 block">50,000 USDT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 card">
+          <div class="flex items-center justify-between border-b border-neutral-900 pb-4 mb-4 font-mono text-xs">
+            <span class="text-white flex items-center gap-1.5 font-sans font-bold">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emeraldAccent"></i>
+              <span data-i18n="homepage.audit.ledger_heading">Validated Ledger</span>
+            </span>
+            <span class="badge badge-success">LIVE-VERIFIED</span>
+          </div>
+
+          <div class="space-y-3 font-mono text-xs">
+            <div class="p-3 bg-neutral-950 border border-neutral-900/60 rounded-xl">
+              <span data-i18n="homepage.audit.ledger_seal" class="text-[9px] text-neutral-500 block uppercase">Audit Hash</span>
+              <span class="text-amber-400 font-semibold break-all text-[11px]">0x7f23a9b91dc389efb368...</span>
+            </div>
+
+            <div class="p-3 bg-neutral-950 border border-neutral-900/60 rounded-xl space-y-2">
+              <div class="flex justify-between items-center text-[10px] text-neutral-400">
+                <span data-i18n="homepage.audit.ledger_ratio">Collateral Coverage</span>
+                <span class="text-emeraldAccent font-bold">257.42%</span>
+              </div>
+              <div class="w-full bg-neutral-900 rounded-full h-1 overflow-hidden">
+                <div class="bg-emeraldAccent h-full rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-between items-center text-[10px] text-neutral-500 font-mono">
+            <span data-i18n="homepage.audit.ledger_authority">Audited</span>
+            <button id="sync-btn" class="btn-secondary !py-1 !px-3 !text-[9px]">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span data-i18n="homepage.audit.ledger_btn_sync">Sync</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quickstart Section -->
+    <section id="quickstart-sec" class="py-24 border-t border-neutral-900/40 relative z-20 bg-neutral-950/10">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <span data-i18n="homepage.quickstart.badge" class="text-xs font-mono uppercase tracking-widest text-amber-500">INTEGRATION HUB</span>
+          <h2 data-i18n="homepage.quickstart.title" class="text-3xl font-bold text-white mt-2">Replace One Line of Code</h2>
+          <p data-i18n="homepage.quickstart.sub" class="text-xs text-neutral-500 mt-2">Compatible with OpenAI / Anthropic SDKs</p>
+        </div>
+
+        <div id="code-block-container"></div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 max-w-7xl mx-auto px-6 relative z-20 text-center border-t border-neutral-900/40">
+      <div class="max-w-2xl mx-auto space-y-6">
+        <h2 data-i18n="homepage.cta.title" class="text-4xl font-extrabold text-white">Join the Sovereign Developer Circle</h2>
+        <p data-i18n="homepage.cta.desc" class="text-xs text-neutral-400 leading-relaxed">
+          Experience full transparency and zero conversion markup.
+        </p>
+        <div class="pt-4">
+          <a href="/pages/secure-auth/index.html" class="btn btn-primary !px-8 !py-4">
+            <span data-i18n="homepage.cta.btn">Launch Sovereign Console</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Container -->
+  <div id="footer-container"></div>
+
+</body>
+</html>

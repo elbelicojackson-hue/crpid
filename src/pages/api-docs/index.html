@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexAPI Pro | Developer API Reference</title>
+  <link rel="stylesheet" href="../../styles/global.css">
+  <link rel="stylesheet" href="../../styles/dashboard.css">
+  <link rel="stylesheet" href="./api-docs.css">
+  <script type="module" src="../../main.js"></script>
+  <script type="module" src="./ApiDocs.js"></script>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Top Navigation -->
+  <header class="border-b border-neutral-900/60 bg-slateBlack/80 backdrop-blur-md fixed top-0 w-full z-40 h-16">
+    <div class="max-w-[1600px] mx-auto px-6 h-full flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <!-- Brand Logo -->
+        <a href="/pages/homepage/index.html" class="flex items-center gap-2.5">
+          <div class="relative w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center shadow-lg shadow-amber-500/15">
+            <i data-lucide="terminal" class="w-4.5 h-4.5 text-slateBlack stroke-[2.5]"></i>
+          </div>
+          <div>
+            <span class="font-extrabold tracking-wider text-white text-md font-sans">NEX<span class="text-amber-400">API</span></span>
+            <span data-i18n="api_docs.brand_sub" class="text-[8px] block text-neutral-500 tracking-[0.15em] uppercase -mt-1 font-mono">Docs Engine</span>
+          </div>
+        </a>
+
+        <!-- Search Box -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-neutral-950 border border-neutral-900 rounded-lg w-64">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-neutral-500"></i>
+          <input type="text" id="docs-search" placeholder="Search endpoints, models..." data-i18n-placeholder="api_docs.search_placeholder" class="bg-transparent border-none outline-none text-xs text-white placeholder-neutral-600 w-full font-mono">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Back to Home -->
+        <a href="/pages/homepage/index.html" class="hidden sm:flex items-center gap-1 text-xs text-neutral-400 hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span data-i18n="api_docs.nav_home">Home</span>
+        </a>
+
+        <!-- Language Selector -->
+        <button id="lang-switcher-btn" class="flex items-center gap-1.5 px-3 py-1 bg-neutral-950 hover:bg-neutral-900 border border-neutral-900 rounded-lg text-neutral-400 hover:text-white transition-all text-xs font-mono">
+          <i data-lucide="languages" class="w-3 h-3 text-amber-400"></i>
+          <span id="lang-btn-text">EN</span>
+        </button>
+
+        <!-- Console Button -->
+        <a href="/pages/secure-auth/index.html" data-i18n="api_docs.nav_console" class="px-3.5 py-1.5 bg-gradient-to-r from-amber-500/10 to-amber-600/5 hover:from-amber-500 hover:to-amber-600 border border-amber-500/30 hover:border-transparent text-amber-400 hover:text-slateBlack font-bold text-xs rounded-lg transition-all duration-300">Console</a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-sidebar-toggle" class="md:hidden text-neutral-400 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-[1600px] mx-auto px-6 pt-16 flex relative">
+
+    <!-- LEFT SIDEBAR: Navigation Menu -->
+    <aside id="doc-sidebar" class="api-docs-sidebar">
+      <nav class="space-y-6">
+        <!-- Getting Started -->
+        <div>
+          <h4 data-i18n="api_docs.menu_sec_getting" class="sidebar-section-title">Getting Started</h4>
+          <ul class="space-y-1 text-xs">
+            <li>
+              <a href="#introduction" class="nav-item active">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span data-i18n="api_docs.menu_intro">Introduction</span>
+              </a>
+            </li>
+            <li>
+              <a href="#authentication" class="nav-item">
+                <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                <span data-i18n="api_docs.menu_auth">Authentication</span>
+              </a>
+            </li>
+            <li>
+              <a href="#rate-limits" class="nav-item">
+                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                <span data-i18n="api_docs.menu_limits">Rate Limits & Jitter</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Core Services -->
+        <div>
+          <h4 data-i18n="api_docs.menu_sec_core" class="sidebar-section-title">Core Routing Services</h4>
+          <ul class="space-y-1 text-xs">
+            <li>
+              <a href="#chat-completions" class="nav-item">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="api_docs.menu_chat">Chat Completions</span>
+                </span>
+                <span class="method-badge method-post">POST</span>
+              </a>
+            </li>
+            <li>
+              <a href="#models-endpoint" class="nav-item">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="api_docs.menu_models">List Models</span>
+                </span>
+                <span class="method-badge method-get">GET</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cost Transparency -->
+        <div>
+          <h4 data-i18n="api_docs.menu_sec_pricing" class="sidebar-section-title">Cost Transparency</h4>
+          <ul class="space-y-1 text-xs">
+            <li>
+              <a href="#pricing-sheet" class="nav-item">
+                <i data-lucide="dollar-sign" class="w-3.5 h-3.5"></i>
+                <span data-i18n="api_docs.menu_pricing">Pricing Ledger</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MIDDLE: Main Content -->
+    <main class="api-docs-content">
+
+      <!-- Introduction -->
+      <section id="introduction" class="doc-section">
+        <span data-i18n="api_docs.meta_title" class="meta-badge">DEVELOPER GUIDE</span>
+        <h1 data-i18n="api_docs.intro_title" class="section-title">API Reference Manual</h1>
+        <p data-i18n="api_docs.intro_desc" class="section-desc">
+          Welcome to the NexAPI Pro engineering reference. Our high-throughput proxy utilizes a symmetric billing system.
+        </p>
+
+        <div class="info-box">
+          <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0"></i>
+          <div>
+            <strong data-i18n="api_docs.intro_note_lbl" class="text-white block mb-0.5">Integration Note:</strong>
+            <span data-i18n="api_docs.intro_note">NexAPI provides full, drop-in compatibility with official SDKs.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Authentication -->
+      <section id="authentication" class="doc-section">
+        <h2 class="section-heading">
+          <i data-lucide="key" class="w-5 h-5 text-amber-400"></i>
+          <span data-i18n="api_docs.auth_title">Authentication</span>
+        </h2>
+        <p data-i18n="api_docs.auth_desc" class="section-desc">
+          All requests must contain an Authorization header Bearer token.
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Standard Header Blueprint</div>
+          <div class="code-content">Authorization: <span class="text-amber-400">Bearer sk-nex-your_private_token_here</span></div>
+        </div>
+      </section>
+
+      <!-- Rate Limits -->
+      <section id="rate-limits" class="doc-section">
+        <h2 class="section-heading">
+          <i data-lucide="activity" class="w-5 h-5 text-amber-400"></i>
+          <span data-i18n="api_docs.limits_title">Rate Limits & SLA</span>
+        </h2>
+        <p data-i18n="api_docs.limits_desc" class="section-desc">
+          Active developers enjoy un-throttled burst tiers (up to 1,200 requests per minute).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="stat-box">
+            <span data-i18n="api_docs.limits_lbl_rpm" class="stat-label">Burst Limit (RPM)</span>
+            <span class="stat-value">1,200 RPM</span>
+          </div>
+          <div class="stat-box">
+            <span data-i18n="api_docs.limits_lbl_tpm" class="stat-label">Throughput Threshold (TPM)</span>
+            <span class="stat-value">350,000 TPM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat Completions -->
+      <section id="chat-completions" class="doc-section">
+        <div class="endpoint-header">
+          <span class="method-badge method-post-lg">POST</span>
+          <span class="endpoint-path">/v1/chat/completions</span>
+        </div>
+        <h2 data-i18n="api_docs.chat_title" class="section-heading-lg">Create Chat Completions</h2>
+        <p data-i18n="api_docs.chat_desc" class="section-desc">
+          Generate conversational inference using advanced models with unified request mapping templates.
+        </p>
+
+        <!-- Parameters Table -->
+        <div class="params-section">
+          <h3 data-i18n="api_docs.table_header" class="params-title">Payload Parameters</h3>
+          <div class="params-table-container">
+            <table class="params-table">
+              <thead>
+                <tr>
+                  <th>Param</th>
+                  <th>Type</th>
+                  <th>Requirement</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="param-name">model</td>
+                  <td class="param-type">string</td>
+                  <td class="param-required">Required</td>
+                  <td data-i18n="api_docs.tbl_p_model">Target inference architecture ID</td>
+                </tr>
+                <tr>
+                  <td class="param-name">messages</td>
+                  <td class="param-type">array</td>
+                  <td class="param-required">Required</td>
+                  <td data-i18n="api_docs.tbl_p_msg">Context sequence log object</td>
+                </tr>
+                <tr>
+                  <td class="param-name">temperature</td>
+                  <td class="param-type-opt">float</td>
+                  <td class="param-optional">Optional (1.0)</td>
+                  <td data-i18n="api_docs.tbl_p_temp">Probabilistic output entropy</td>
+                </tr>
+                <tr>
+                  <td class="param-name">stream</td>
+                  <td class="param-type-opt">boolean</td>
+                  <td class="param-optional">Optional (false)</td>
+                  <td data-i18n="api_docs.tbl_p_stream">Enable SSE token stream</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- List Models -->
+      <section id="models-endpoint" class="doc-section">
+        <div class="endpoint-header">
+          <span class="method-badge method-get-lg">GET</span>
+          <span class="endpoint-path">/v1/models</span>
+        </div>
+        <h2 data-i18n="api_docs.models_title" class="section-heading-lg">List Active Models</h2>
+        <p data-i18n="api_docs.models_desc" class="section-desc">
+          Fetch current status records of active upstream node paths.
+        </p>
+      </section>
+
+      <!-- Pricing Sheet -->
+      <section id="pricing-sheet" class="doc-section-last">
+        <h2 class="section-heading">
+          <i data-lucide="dollar-sign" class="w-5 h-5 text-amber-400"></i>
+          <span data-i18n="api_docs.pricing_title">Open Margin Ledger Rates</span>
+        </h2>
+        <p data-i18n="api_docs.pricing_desc" class="section-desc">
+          NexAPI enforces absolute symmetric parity billing. A flat 2.5% platform fee.
+        </p>
+
+        <div class="pricing-table-container">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Model ID</th>
+                <th>Input (/1M)</th>
+                <th>Output (/1M)</th>
+                <th>Platform Surcharge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="model-name">claude-3-5-sonnet</td>
+                <td>$3.00</td>
+                <td>$15.00</td>
+                <td class="surcharge">+2.5%</td>
+              </tr>
+              <tr>
+                <td class="model-name">gpt-4o-mini</td>
+                <td>$0.150</td>
+                <td>$0.600</td>
+                <td class="surcharge">+2.5%</td>
+              </tr>
+              <tr>
+                <td class="model-name">gpt-4o</td>
+                <td>$2.50</td>
+                <td>$10.00</td>
+                <td class="surcharge">+2.5%</td>
+              </tr>
+              <tr>
+                <td class="model-name">deepseek-chat (V3)</td>
+                <td>$0.140</td>
+                <td>$0.280</td>
+                <td class="surcharge">+2.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR: Code Examples (will be added via JS) -->
+    <aside id="code-examples-sidebar" class="api-docs-code-sidebar">
+      <!-- Code examples will be injected here -->
+    </aside>
+
+  </div>
+
+</body>
+</html>
